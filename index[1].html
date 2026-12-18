@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQUAD 3 — REPORTER | Christmas Infographic Exhibition</title>
+<meta name="description" content="Squad 3 Reporter — a Christmas digital exhibition of eleven infographic presenters.">
+<meta name="theme-color" content="#0a1f19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a1f19; --pine:#12382c; --pine2:#1a4a3a; --cran:#c0283a; --gold:#f2c14e; --snow:#fbf7ef; --mute:#b9cfc4;
+  --display:"Mountains of Christmas","Trebuchet MS",cursive; --body:"Nunito","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);color:var(--snow);background:
+  radial-gradient(1200px 600px at 80% -10%,#1f5a46 0,transparent 60%),
+  radial-gradient(900px 500px at 0% 30%,#3a1420 0,transparent 55%),var(--night);
+  background-attachment:fixed;line-height:1.55;padding-top:env(safe-area-inset-top);overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:30;display:flex;justify-content:space-around;pointer-events:none;padding-top:env(safe-area-inset-top)}
+.lights::before{content:"";position:absolute;left:0;right:0;top:calc(4px + env(safe-area-inset-top));height:2px;background:#0d2a21}
+.lights i{width:12px;height:18px;border-radius:50% 50% 55% 55%;margin-top:calc(6px + env(safe-area-inset-top));background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.35}}
+header.nav{position:sticky;top:34px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,48px);background:rgba(10,31,25,.85);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1a}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:1.5rem}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cran);font-size:1rem;border:2px solid var(--gold)}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;font-size:.95rem}
+.nav nav a:hover{background:#ffffff14}
+.nav nav a.cta{background:var(--gold);color:#2a1a00;font-weight:800}
+main,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{padding:clamp(48px,9vw,110px) 0 60px;text-align:center}
+.tag{display:inline-block;padding:6px 16px;border:1.5px dashed var(--gold);border-radius:99px;color:var(--gold);font-weight:700;font-size:.9rem}
+h1{font-family:var(--display);font-size:clamp(3rem,11vw,8rem);line-height:.95;margin:20px 0 18px;text-shadow:0 4px 0 #7a1522,0 0 40px #c0283a55}
+.hero p{max-width:560px;margin:0 auto 28px;color:var(--mute);font-size:1.1rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;text-decoration:none;padding:13px 24px;border-radius:99px;font-weight:800;background:var(--cran);box-shadow:0 4px 0 #7a1522}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1522}
+.btn.gold{background:var(--gold);color:#2a1a00;box-shadow:0 4px 0 #a47a14}
+.btn.ghost{background:transparent;border:2px solid #ffffff55;box-shadow:none}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--cran);transform:rotate(-1.2deg);margin:30px -10px;border-block:3px dashed var(--gold);position:relative;z-index:2}
+.marquee span{display:inline-block;padding:12px 0;font-family:var(--display);font-size:1.6rem;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:60px 0}
+h2{font-family:var(--display);font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin-bottom:10px}
+.lead{color:var(--mute);max-width:640px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+.stat{background:var(--pine);border:1px solid #ffffff22;border-radius:18px;padding:14px 20px;min-width:150px}
+.stat b{font-family:var(--display);font-size:2.4rem;color:var(--gold);display:block;line-height:1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{background:var(--pine);border:1.5px solid #ffffff2a;padding:8px 16px;border-radius:99px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--snow);color:var(--night);border-color:var(--snow)}
+.search{flex:1;min-width:200px;padding:10px 16px;border-radius:99px;border:1.5px solid #ffffff2a;background:var(--pine);color:var(--snow);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{position:relative;background:var(--pine);border:1px solid #ffffff22;border-radius:22px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--gold)}
+.card:nth-child(3n+2){background:#3b1722}.card:nth-child(3n){background:var(--pine2)}
+.num{font-family:var(--display);font-size:2.6rem;color:var(--gold);line-height:1}
+.card h3{font-size:1.15rem;font-weight:800}
+.badge{align-self:flex-start;padding:3px 12px;border-radius:99px;font-size:.8rem;font-weight:800;background:#ffffff1c}
+.badge.up{background:var(--gold);color:#2a1a00}
+.card .fav{position:absolute;top:12px;right:14px;font-size:1.4rem;background:none;border:0}
+.mini{display:flex;margin-top:auto}
+.mini img{width:46px;height:46px;object-fit:cover;border:2px solid var(--snow);border-radius:8px;margin-right:-12px;transform:rotate(var(--r))}
+.empty{color:var(--mute);padding:30px 0}
+.about-box{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:24px}
+.about-box div{padding:16px;border-radius:16px;background:var(--pine);border:1px solid #ffffff22;font-weight:800;text-align:center}
+footer{text-align:center;padding:40px 16px calc(40px + env(safe-area-inset-bottom));color:var(--mute);border-top:1px solid #ffffff1a}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(5,14,11,.9);display:none;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+.viewer.open{display:block}
+.panel{max-width:1000px;margin:0 auto;background:linear-gradient(180deg,#143f31,#0e2a21);border:2px solid var(--gold);border-radius:26px;padding:clamp(16px,3vw,30px);position:relative}
+.vtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.vtop .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sm{padding:8px 16px;border-radius:99px;border:1.5px solid #ffffff44;background:#ffffff12;font-weight:700;text-decoration:none;font-size:.92rem}
+.sm:hover{background:#ffffff26}
+.name{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
+.name h3{font-family:var(--display);font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;word-break:break-word}
+.garland{position:relative;display:flex;justify-content:center;gap:clamp(8px,2.5vw,26px);padding:26px 6px 6px;margin:6px 0 16px;flex-wrap:nowrap}
+.garland::before{content:"";position:absolute;left:0;right:0;top:12px;height:14px;border-radius:50%;border-top:3px solid #2f8a62;border-image:none}
+.polaroid{position:relative;flex:1 1 0;max-width:210px;background:var(--snow);padding:6px 6px 22px;border-radius:4px;box-shadow:0 8px 18px #0008;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .2s}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cran);box-shadow:inset -3px -3px 0 #0003;border:2px solid var(--gold)}
+.polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ccc}
+.stage{position:relative;min-height:340px;background:var(--night);border:2px dashed #ffffff44;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.stage.has{border-style:solid;border-color:#ffffff33;display:block}
+.stage:fullscreen{border-radius:0;background:#000}
+.stage iframe,.stage video{width:100%;height:min(72vh,640px);border:0;display:block;background:#fff}
+.stage:fullscreen iframe,.stage:fullscreen video,.stage:fullscreen img{height:100vh}
+.stage img.pv{display:block;max-width:100%;max-height:72vh;margin:auto;object-fit:contain}
+.stage:fullscreen img.pv{max-height:100vh}
+.drop{padding:30px 18px;text-align:center;width:100%}
+.drop.over{background:#c0283a33}
+.drop .gift{font-size:3.2rem}
+.drop p{color:var(--mute);margin:6px auto 16px;max-width:420px}
+.dl{padding:40px 20px;text-align:center}
+.react{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.react .chip[aria-pressed=true]{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
+.vnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--gold);color:#2a1a00;font-weight:800;padding:10px 20px;border-radius:99px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+@media (max-width:640px){.nav nav a:not(.cta){display:none}.polaroid{padding:4px 4px 12px}.polaroid::before{width:10px;height:10px;top:-10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top"><b>S3</b> SQUAD 3 / REPORTER</a>
+  <nav><a href="#exhibition">The Exhibition</a><a href="#about">About</a><a class="cta" href="#exhibition">Explore Works</a></nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <span class="tag">BIT-CT 1-A2 · Christmas Digital Exhibition</span>
+  <h1>SQUAD 3<br>REPORTER.</h1>
+  <p>Eleven voices. Eleven perspectives. One creative space. Open a reporter’s gift, upload an infographic, and share the ideas this Christmas.</p>
+  <div class="btns">
+    <a class="btn" href="#exhibition">Explore the Exhibition</a>
+    <a class="btn ghost" href="#about">About this project</a>
+    <button class="btn gold" id="surprise">Surprise me 🎁</button>
+  </div>
+</div>
+<div class="marquee" aria-hidden="true"><span id="mq"></span></div>
+
+<section id="exhibition"><div class="wrap">
+  <h2>Meet the reporters.</h2>
+  <p class="lead">Choose a reporter to open their space. Anyone can insert an infographic file into a reporter’s space, and you can rename each reporter.</p>
+  <div class="stats">
+    <div class="stat"><b id="sUp">0</b>works uploaded</div>
+    <div class="stat"><b id="sSoon">0</b>presentations coming</div>
+    <div class="stat"><b id="sAll">0</b>presenters in Squad 3</div>
+  </div>
+  <div class="tools" id="tools">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="up" aria-pressed="false">Uploaded works</button>
+    <button class="chip" data-f="soon" aria-pressed="false">Coming soon</button>
+    <button class="chip" data-f="fav" aria-pressed="false">My favorites ♡</button>
+    <input class="search" id="q" type="search" placeholder="Search a reporter" aria-label="Search a reporter">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty hide" id="none">No reporters match your search. Try another name or filter.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>One squad. Eleven perspectives.</h2>
+  <p class="lead">This exhibition brings the work of Squad 3 Reporter together in one place. Each presenter has an individual viewing space, so the audience can focus on one infographic at a time.</p>
+  <div class="about-box"><div>BIT-CT 1-A2</div><div>11 Presenters</div><div>Infographic Showcase</div><div>Merry Christmas 🎄</div></div>
+</div></section>
+</main>
+
+<footer><b>SQUAD 3 — REPORTER</b> · Christmas Infographic Exhibition<br>BIT-CT 1-A2 · Learn / Create / Communicate</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vName">
+  <div class="panel">
+    <div class="vtop">
+      <span class="tag">SQUAD 3 · INDIVIDUAL PRESENTATION</span>
+      <div class="acts">
+        <a class="sm hide" id="vOpen" target="_blank" rel="noopener">Open original</a>
+        <button class="sm" id="vFull">Fullscreen</button>
+        <button class="sm" id="vClose">Close ✕</button>
+      </div>
+    </div>
+    <div class="name"><h3 id="vName">Presenter</h3><button class="sm" id="vRename">Edit name</button></div>
+    <div class="garland hide" id="garland" aria-label="Photo decorations"></div>
+    <div class="stage" id="stage"></div>
+    <div class="react" id="react">
+      <span>Your reaction:</span>
+      <button class="chip" data-r="Interesting" aria-pressed="false">Interesting</button>
+      <button class="chip" data-r="Creative" aria-pressed="false">Creative</button>
+      <button class="chip" data-r="I learned something" aria-pressed="false">I learned something</button>
+    </div>
+    <div class="react">
+      <button class="sm" id="vFav">♡ Save</button>
+      <button class="sm" id="vShare">Share</button>
+      <button class="sm" id="vUpload">Upload file</button>
+      <button class="sm hide" id="vRemove">Remove file</button>
+    </div>
+    <div class="vnav"><button class="sm" id="vPrev">← Previous</button><span id="vCount"></span><button class="sm" id="vNext">Next →</button></div>
+  </div>
+</div>
+<input type="file" id="picker" class="hide" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.pptx,.ppt,.docx,.doc">
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ EDIT HERE ============
+   name  : the reporter's displayed name
+   file  : OPTIONAL. A file you saved in this repo's /files folder, e.g. "files/emmanuel.pdf".
+           Files listed here are visible to EVERYONE who opens the site.
+   photos: OPTIONAL. Decoration pictures shown in that reporter's space.            */
+const PHOTOS = ["images/photo1.jpg","images/photo2.jpg","images/photo3.jpg","images/photo4.jpg"];
+const REPORTERS = [
+  { id:"r1",  name:"Emmanuel R. Bendanillo", file:"", photos:PHOTOS },
+  { id:"r2",  name:"Reporter 2" },  { id:"r3",  name:"Reporter 3" },  { id:"r4",  name:"Reporter 4" },
+  { id:"r5",  name:"Reporter 5" },  { id:"r6",  name:"Reporter 6" },  { id:"r7",  name:"Reporter 7" },
+  { id:"r8",  name:"Reporter 8" },  { id:"r9",  name:"Reporter 9" },  { id:"r10", name:"Reporter 10" },
+  { id:"r11", name:"Reporter 11" }
+];
+/* =================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let names=ls.get("s3names",{}), favs=ls.get("s3favs",{}), reacts=ls.get("s3react",{});
+let filter="all", cur=-1, curUrl=null;
+const uploaded={}; // id -> {blob,name,type} from this browser
+
+/* IndexedDB for uploaded files (saved in the visitor's own browser) */
+let dbp=null;
+function db(){ if(!dbp) dbp=new Promise((res,rej)=>{const r=indexedDB.open("squad3",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}); return dbp; }
+async function dbDo(mode,fn){ const d=await db(); return new Promise((res,rej)=>{const t=d.transaction("files",mode),s=t.objectStore("files"),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}); }
+async function loadAll(){ try{ for(const r of REPORTERS){ const v=await dbDo("readonly",s=>s.get(r.id)); if(v) uploaded[r.id]=v; } }catch(e){} }
+
+const nm=r=>names[r.id]||r.name;
+const hasFile=r=>!!(uploaded[r.id]||r.file);
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)};
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(), g=$("#grid"); g.innerHTML="";
+  let n=0;
+  REPORTERS.forEach((r,i)=>{
+    const up=hasFile(r);
+    if(filter==="up"&&!up||filter==="soon"&&up||filter==="fav"&&!favs[r.id]) return;
+    if(q&&!nm(r).toLowerCase().includes(q)) return;
+    n++;
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")}</span><h3></h3><span class="badge ${up?"up":""}">${up?"Uploaded":"Coming soon"}</span>
+      <button class="fav" aria-label="Favorite">${favs[r.id]?"♥":"♡"}</button>
+      ${r.photos?`<div class="mini">${r.photos.map((p,k)=>`<img src="${p}" alt="" style="--r:${(k-1.5)*5}deg">`).join("")}</div>`:""}
+      <button class="btn" style="margin-top:auto">Open</button>`;
+    c.querySelector("h3").textContent=nm(r);
+    c.querySelector(".fav").onclick=e=>{e.stopPropagation();toggleFav(r.id)};
+    c.querySelector(".btn").onclick=()=>openV(i);
+    g.appendChild(c);
+  });
+  $("#none").classList.toggle("hide",n>0);
+  const u=REPORTERS.filter(hasFile).length;
+  $("#sUp").textContent=u; $("#sSoon").textContent=REPORTERS.length-u; $("#sAll").textContent=REPORTERS.length;
+}
+function toggleFav(id){favs[id]=!favs[id];ls.set("s3favs",favs);render();if(cur>=0)paintFav()}
+function paintFav(){const r=REPORTERS[cur];$("#vFav").textContent=favs[r.id]?"♥ Saved":"♡ Save"}
+
+/* viewer */
+function typeOf(name,mime){ const e=(name.split(".").pop()||"").toLowerCase();
+  if(mime.startsWith("image/")||/^(png|jpe?g|gif|webp)$/.test(e))return"img";
+  if(mime==="application/pdf"||e==="pdf")return"pdf";
+  if(mime.startsWith("video/")||/^(mp4|webm)$/.test(e))return"video"; return"other"; }
+function paintStage(){
+  const r=REPORTERS[cur], st=$("#stage"); if(curUrl){URL.revokeObjectURL(curUrl);curUrl=null}
+  st.innerHTML=""; st.classList.remove("has");
+  let url=null,name="",mime="";
+  if(uploaded[r.id]){const u=uploaded[r.id];curUrl=url=URL.createObjectURL(u.blob);name=u.name;mime=u.type||""}
+  else if(r.file){url=r.file;name=r.file;mime=""}
+  $("#vRemove").classList.toggle("hide",!uploaded[r.id]);
+  const o=$("#vOpen"); o.classList.toggle("hide",!url); if(url){o.href=url;o.download=""}
+  if(!url){
+    st.innerHTML=`<div class="drop" id="drop"><div class="gift">🎁</div><h4>No file yet</h4><p>Insert this reporter’s infographic. Drag a file here or choose one. PDF, image, video, PowerPoint and Word files work.</p><button class="btn gold" id="dropBtn">Choose a file</button></div>`;
+    $("#dropBtn").onclick=()=>$("#picker").click(); wireDrop($("#drop")); return;
+  }
+  st.classList.add("has"); const t=typeOf(name,mime);
+  if(t==="img"){st.innerHTML=`<img class="pv" alt="Infographic by ${nm(r).replace(/"/g,"")}" src="${url}">`}
+  else if(t==="pdf"){st.innerHTML=`<iframe title="Presentation" src="${url}"></iframe>`}
+  else if(t==="video"){st.innerHTML=`<video controls src="${url}"></video>`}
+  else{st.innerHTML=`<div class="dl"><div class="gift" style="font-size:3rem">📄</div><p>This file type can’t be previewed in the browser. Download it to view.</p><br><a class="btn gold" href="${url}" download>Download file</a></div>`}
+}
+function wireDrop(el){
+  ["dragenter","dragover"].forEach(e=>el.addEventListener(e,ev=>{ev.preventDefault();el.classList.add("over")}));
+  ["dragleave","drop"].forEach(e=>el.addEventListener(e,ev=>{ev.preventDefault();el.classList.remove("over")}));
+  el.addEventListener("drop",ev=>{const f=ev.dataTransfer.files[0];if(f)saveFile(f)});
+}
+async function saveFile(f){
+  if(f.size>100*1024*1024){toast("File is too big. Keep it under 100 MB.");return}
+  const r=REPORTERS[cur], rec={blob:f,name:f.name,type:f.type};
+  try{await dbDo("readwrite",s=>s.put(rec,r.id));uploaded[r.id]=rec;toast("File inserted 🎄");paintStage();render()}
+  catch(e){toast("Could not save the file in this browser.")}
+}
+function openV(i){
+  cur=i;const r=REPORTERS[i];
+  $("#vName").textContent=nm(r);
+  const gar=$("#garland"); gar.innerHTML="";
+  if(r.photos&&r.photos.length){
+    r.photos.forEach((p,k)=>{const d=document.createElement("div");d.className="polaroid";d.style.setProperty("--r",[-4,3,-2,4][k%4]+"deg");d.innerHTML=`<img src="${p}" alt="Decoration photo ${k+1}" loading="lazy">`;gar.appendChild(d)});
+    gar.classList.remove("hide");
+  } else gar.classList.add("hide");
+  $$("#react .chip").forEach(b=>b.setAttribute("aria-pressed",reacts[r.id]===b.dataset.r));
+  $("#vCount").textContent=`Reporter ${i+1} of ${REPORTERS.length}`;
+  paintFav(); paintStage();
+  $("#viewer").classList.add("open"); $("#viewer").scrollTop=0; document.body.style.overflow="hidden"; $("#vClose").focus();
+}
+function closeV(){ if(document.fullscreenElement)document.exitFullscreen(); $("#viewer").classList.remove("open"); document.body.style.overflow=""; if(curUrl){URL.revokeObjectURL(curUrl);curUrl=null} $("#stage").innerHTML=""; cur=-1; }
+const step=d=>openV((cur+d+REPORTERS.length)%REPORTERS.length);
+
+$("#vClose").onclick=closeV; $("#vPrev").onclick=()=>step(-1); $("#vNext").onclick=()=>step(1);
+$("#vFull").onclick=()=>{const s=$("#stage");s.requestFullscreen?s.requestFullscreen():toast("Fullscreen isn’t supported here.")};
+$("#vUpload").onclick=()=>$("#picker").click();
+$("#picker").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f&&cur>=0)saveFile(f)};
+$("#vRemove").onclick=async()=>{const r=REPORTERS[cur];try{await dbDo("readwrite",s=>s.delete(r.id))}catch(e){}delete uploaded[r.id];toast("File removed");paintStage();render()};
+$("#vFav").onclick=()=>toggleFav(REPORTERS[cur].id);
+$("#vRename").onclick=()=>{const r=REPORTERS[cur],v=prompt("Reporter name:",nm(r));if(v&&v.trim()){names[r.id]=v.trim();ls.set("s3names",names);$("#vName").textContent=v.trim();render()}};
+$("#vShare").onclick=async()=>{const u=location.href.split("#")[0];try{if(navigator.share)await navigator.share({title:"SQUAD 3 — REPORTER",url:u});else{await navigator.clipboard.writeText(u);toast("Link copied")}}catch(e){}};
+$$("#react .chip").forEach(b=>b.onclick=()=>{const id=REPORTERS[cur].id;reacts[id]=b.dataset.r;ls.set("s3react",reacts);$$("#react .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));toast("Thanks for your reaction!")});
+document.addEventListener("keydown",e=>{if(cur<0)return;if(e.key==="Escape"&&!document.fullscreenElement)closeV();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+$$("#tools .chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$("#tools .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("#q").oninput=render;
+$("#surprise").onclick=()=>openV(Math.floor(Math.random()*REPORTERS.length));
+
+/* decorations */
+$("#mq").innerHTML=Array(2).fill("LEARN ❄ CREATE 🎄 COMMUNICATE ⭐ SHARE IDEAS 🎁 INSPIRE ❄ ").join("").repeat(2);
+(()=>{const cs=["#c0283a","#f2c14e","#2fbf71","#4aa3ff"],l=$("#lights"),n=Math.ceil(innerWidth/48);
+  for(let i=0;i<n;i++){const b=document.createElement("i");b.style.setProperty("--c",cs[i%4]);b.style.setProperty("--d",(i%5)*.4+"s");l.appendChild(b)}})();
+(()=>{ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("#snow"),x=c.getContext("2d");let W,H,f=[];
+  const sz=()=>{W=c.width=innerWidth;H=c.height=innerHeight;f=Array.from({length:Math.min(90,Math.floor(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.9+.3,d:Math.random()*6}))};
+  sz();addEventListener("resize",sz);
+  (function t(){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(t)})();
+})();
+
+loadAll().then(render); render();
+</script>
+</body>
+</html>
